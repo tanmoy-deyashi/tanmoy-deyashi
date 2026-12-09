@@ -61,11 +61,75 @@ jobs:
           test -s dist/profile-3d-contrib/profile-night-view.svg
           ls -lhR dist/
 
-      # Publish assets to output branch
+      # Publish using compatible Git object format
       - name: Publish contribution assets
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: output
-          publish_dir: ./dist
-          commit_message: "chore: update contribution animations"
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          REMOTE_URL="https://github.com/${REPOSITORY}.git"
+
+          AUTH_HEADER=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+
+          echo "::add-mask::$AUTH_HEADER"
+
+          git_auth() {
+            git -c "http.extraHeader=AUTHORIZATION: basic $AUTH_HEADER" "$@"
+          }
+
+          echo "Detecting remote repository object format..."
+
+          REMOTE_REFS=$(git_auth ls-remote "$REMOTE_URL" \
+            refs/heads/master refs/heads/output)
+
+          REMOTE_HASH=$(printf '%s\n' "$REMOTE_REFS" | \
+            awk '$2 == "refs/heads/master" {print $1}')
+
+          case "${#REMOTE_HASH}" in
+            40)
+              OBJECT_FORMAT="sha1"
+              ;;
+            64)
+              OBJECT_FORMAT="sha256"
+              ;;
+            *)
+              echo "Unable to determine remote Git object format."
+              exit 1
+              ;;
+          esac
+
+          echo "Detected object format: $OBJECT_FORMAT"
+
+          PUBLISH_DIR=$(mktemp -d)
+
+          git init \
+            --object-format="$OBJECT_FORMAT" \
+            --initial-branch=output \
+            "$PUBLISH_DIR"
+
+          cp -a dist/. "$PUBLISH_DIR/"
+
+          cd "$PUBLISH_DIR"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add origin "$REMOTE_URL"
+
+          touch .nojekyll
+
+          git add --all
+
+          git commit -m "chore: update contribution animations"
+
+          OUTPUT_HASH=$(printf '%s\n' "$REMOTE_REFS" | \
+            awk '$2 == "refs/heads/output" {print $1}')
+
+          git_auth push \
+            --force-with-lease="refs/heads/output:$OUTPUT_HASH" \
+            origin HEAD:refs/heads/output
+
+          echo "Contribution assets published successfully."
