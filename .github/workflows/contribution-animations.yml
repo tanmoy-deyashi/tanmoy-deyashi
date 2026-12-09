@@ -29,14 +29,6 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      # Checkout the latest master branch
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: master
-          fetch-depth: 1
-          persist-credentials: false
-
       # Generate contribution snake
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
@@ -60,6 +52,14 @@ jobs:
         run: |
           mkdir -p dist/profile-3d-contrib
           cp profile-3d-contrib/*.svg dist/profile-3d-contrib/
+
+      # Verify generated assets
+      - name: Verify generated assets
+        run: |
+          test -s dist/github-snake.svg
+          test -s dist/github-snake-dark.svg
+          test -s dist/profile-3d-contrib/profile-night-view.svg
+          ls -lhR dist/
 
       # Publish assets to output branch
       - name: Publish contribution assets
