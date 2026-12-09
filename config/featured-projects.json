@@ -1,0 +1,48 @@
+
+{
+  "owner": "tanmoy12deyashi",
+  "projects": [
+    {
+      "repository": "browser-api-playground",
+      "title": "Browser API Playground",
+      "description": "Explore modern browser APIs, storage mechanisms, service workers and progressive web applications.",
+      "category": "Browser Engineering",
+      "enabled": true
+    },
+    {
+      "repository": "my-learning-ecommerce-api",
+      "title": "E-Commerce API",
+      "description": "A learning project focused on e-commerce API development.",
+      "category": "Backend Engineering",
+      "enabled": true
+    },
+    {
+      "repository": "NGINX-plus-demo-angular",
+      "title": "NGINX + Angular Demo",
+      "description": "Angular demonstration project focused on NGINX integration.",
+      "category": "Frontend & Infrastructure",
+      "enabled": true
+    },
+    {
+      "repository": "room-khata-backend",
+      "title": "Room Khata Backend",
+      "description": "Backend application for the Room Khata project.",
+      "category": "Backend Engineering",
+      "enabled": true
+    },
+    {
+      "repository": "dateTimeFormat",
+      "title": "Date Time Format",
+      "description": "A lightweight Node.js utility for formatting dates and times.",
+      "category": "Developer Utilities",
+      "enabled": true
+    },
+    {
+      "repository": "tanmoy12deyashi",
+      "title": "Developer Profile",
+      "description": "Automated developer profile with self-hosted analytics and contribution visualizations.",
+      "category": "Automation & Portfolio",
+      "enabled": true
+    }
+  ]
+}
