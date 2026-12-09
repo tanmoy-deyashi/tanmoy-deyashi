@@ -12,6 +12,7 @@ on:
       - master
     paths:
       - ".github/workflows/contribution-animations.yml"
+      - "scripts/generate-analytics.mjs"
 
 permissions:
   contents: write
@@ -22,14 +23,65 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate GitHub Contribution Assets
+    name: Generate GitHub Profile Assets
 
     runs-on: ubuntu-latest
 
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
-      # Generate contribution snake
+      # ============================================
+      # SETUP NODE.JS
+      # ============================================
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      # ============================================
+      # DOWNLOAD ANALYTICS SCRIPT
+      # ============================================
+
+      - name: Download analytics generator
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p scripts
+
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --retry 3 \
+            --max-time 60 \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github.raw+json" \
+            "https://api.github.com/repos/${REPOSITORY}/contents/scripts/generate-analytics.mjs?ref=master" \
+            -o scripts/generate-analytics.mjs
+
+          test -s scripts/generate-analytics.mjs
+
+          node --check scripts/generate-analytics.mjs
+
+      # ============================================
+      # GENERATE GITHUB ANALYTICS
+      # ============================================
+
+      - name: Generate GitHub analytics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-analytics.mjs
+
+      # ============================================
+      # GENERATE CONTRIBUTION SNAKE
+      # ============================================
+
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         with:
@@ -40,28 +92,74 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Generate 3D contribution calendar
+      # ============================================
+      # GENERATE 3D CONTRIBUTION CALENDAR
+      # ============================================
+
       - name: Generate 3D contribution calendar
         uses: yoshi389111/github-profile-3d-contrib@0.7.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      # Prepare generated assets
-      - name: Prepare generated assets
-        run: |
-          mkdir -p dist/profile-3d-contrib
-          cp profile-3d-contrib/*.svg dist/profile-3d-contrib/
+      # ============================================
+      # PREPARE GENERATED ASSETS
+      # ============================================
 
-      # Verify generated assets
-      - name: Verify generated assets
+      - name: Prepare generated assets
+        shell: bash
         run: |
+          set -euo pipefail
+
+          mkdir -p dist/profile-3d-contrib
+
+          cp profile-3d-contrib/*.svg \
+            dist/profile-3d-contrib/
+
+          touch dist/.nojekyll
+
+      # ============================================
+      # VALIDATE GENERATED ASSETS
+      # ============================================
+
+      - name: Verify generated assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
           test -s dist/github-snake.svg
+
           test -s dist/github-snake-dark.svg
+
           test -s dist/profile-3d-contrib/profile-night-view.svg
+
+          test -s dist/analytics/github-stats.svg
+
+          test -s dist/analytics/top-languages.svg
+
+          test -s dist/analytics/activity-graph.svg
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          for file in Path("dist").rglob("*.svg"):
+              root = ET.parse(file).getroot()
+
+              if root.tag != "{http://www.w3.org/2000/svg}svg":
+                  raise ValueError(f"Invalid SVG: {file}")
+
+              print(f"Validated: {file}")
+          PY
+
+          echo "All SVG assets verified successfully."
+
           ls -lhR dist/
 
-      # Publish using compatible Git object format
+      # ============================================
+      # SHA-1 / SHA-256 COMPATIBLE PUBLISHING
+      # ============================================
+
       - name: Publish contribution assets
         shell: bash
         env:
@@ -72,7 +170,8 @@ jobs:
 
           REMOTE_URL="https://github.com/${REPOSITORY}.git"
 
-          AUTH_HEADER=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          AUTH_HEADER=$(printf 'x-access-token:%s' \
+            "$GITHUB_TOKEN" | base64 -w0)
 
           echo "::add-mask::$AUTH_HEADER"
 
@@ -105,6 +204,8 @@ jobs:
 
           PUBLISH_DIR=$(mktemp -d)
 
+          trap 'rm -rf "$PUBLISH_DIR"' EXIT
+
           git init \
             --object-format="$OBJECT_FORMAT" \
             --initial-branch=output \
@@ -115,15 +216,15 @@ jobs:
           cd "$PUBLISH_DIR"
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
           git remote add origin "$REMOTE_URL"
 
-          touch .nojekyll
-
           git add --all
 
-          git commit -m "chore: update contribution animations"
+          git commit -m "chore: update GitHub profile assets"
 
           OUTPUT_HASH=$(printf '%s\n' "$REMOTE_REFS" | \
             awk '$2 == "refs/heads/output" {print $1}')
@@ -132,4 +233,4 @@ jobs:
             --force-with-lease="refs/heads/output:$OUTPUT_HASH" \
             origin HEAD:refs/heads/output
 
-          echo "Contribution assets published successfully."
+          echo "GitHub profile assets published successfully."
