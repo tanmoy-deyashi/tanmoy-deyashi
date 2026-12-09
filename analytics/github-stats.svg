@@ -1,0 +1,267 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="520"
+  height="338"
+  viewBox="0 0 520 338"
+  role="img"
+  aria-label="GitHub Statistics"
+>
+  <title>GitHub Statistics</title>
+
+  <rect
+    x="0.5"
+    y="0.5"
+    width="519"
+    height="337"
+    rx="10"
+    fill="#0d1117"
+    stroke="#30363d"
+  />
+
+  <g font-family="Segoe UI, Ubuntu, Arial, sans-serif">
+    
+    <text
+      x="25"
+      y="36"
+      fill="#60a5fa"
+      font-size="20"
+      font-weight="600"
+      text-anchor="start"
+    >GitHub Statistics</text>
+  
+
+    
+        <circle
+          cx="29"
+          cy="65"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="70"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Total Stars (selected repos)</text>
+  
+
+        
+    <text
+      x="495"
+      y="70"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >3</text>
+  
+      
+        <circle
+          cx="29"
+          cy="96"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="101"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Commits (last year)</text>
+  
+
+        
+    <text
+      x="495"
+      y="101"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >23</text>
+  
+      
+        <circle
+          cx="29"
+          cy="127"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="132"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Pull Requests (last year)</text>
+  
+
+        
+    <text
+      x="495"
+      y="132"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >0</text>
+  
+      
+        <circle
+          cx="29"
+          cy="158"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="163"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Issues (last year)</text>
+  
+
+        
+    <text
+      x="495"
+      y="163"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >0</text>
+  
+      
+        <circle
+          cx="29"
+          cy="189"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="194"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Code Reviews (last year)</text>
+  
+
+        
+    <text
+      x="495"
+      y="194"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >0</text>
+  
+      
+        <circle
+          cx="29"
+          cy="220"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="225"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Total Contributions (last year)</text>
+  
+
+        
+    <text
+      x="495"
+      y="225"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >28</text>
+  
+      
+        <circle
+          cx="29"
+          cy="251"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="256"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Public Repositories</text>
+  
+
+        
+    <text
+      x="495"
+      y="256"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >15</text>
+  
+      
+        <circle
+          cx="29"
+          cy="282"
+          r="4"
+          fill="#60a5fa"
+        />
+
+        
+    <text
+      x="43"
+      y="287"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="400"
+      text-anchor="start"
+    >Followers</text>
+  
+
+        
+    <text
+      x="495"
+      y="287"
+      fill="#c9d1d9"
+      font-size="14"
+      font-weight="600"
+      text-anchor="end"
+    >1</text>
+  
+      
+  </g>
+</svg>

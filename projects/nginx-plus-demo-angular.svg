@@ -1,0 +1,179 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="440"
+  height="210"
+  viewBox="0 0 440 210"
+  role="img"
+  aria-label="NGINX + Angular Demo"
+>
+  <title>NGINX + Angular Demo</title>
+
+  <rect
+    x="0.5"
+    y="0.5"
+    width="439"
+    height="209"
+    rx="10"
+    fill="#0d1117"
+    stroke="#30363d"
+  />
+
+  <g font-family="Segoe UI, Ubuntu, Arial, sans-serif">
+
+    
+    <g
+      transform="translate(22, 20)"
+      fill="none"
+      stroke="#60a5fa"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="1" y="1" width="13" height="16" rx="2"/>
+      <path d="M4 13 H14"/>
+      <path d="M5 1 V13"/>
+    </g>
+  
+
+    
+    <text
+      x="47"
+      y="35"
+      font-size="18"
+      fill="#60a5fa"
+      font-weight="600"
+      text-anchor="start"
+    >NGINX + Angular Demo</text>
+  
+
+    
+    <text
+      x="22"
+      y="68"
+      font-size="13"
+      fill="#c9d1d9"
+      font-weight="400"
+      text-anchor="start"
+    >Angular demonstration project focused on NGINX</text>
+  
+    <text
+      x="22"
+      y="88"
+      font-size="13"
+      fill="#c9d1d9"
+      font-weight="400"
+      text-anchor="start"
+    >integration.</text>
+  
+
+    <rect
+      x="22"
+      y="124"
+      width="182.5"
+      height="23"
+      rx="5"
+      fill="#172554"
+    />
+
+    
+    <text
+      x="32"
+      y="140"
+      font-size="11"
+      fill="#60a5fa"
+      font-weight="500"
+      text-anchor="start"
+    >Frontend &amp; Infrastructure</text>
+  
+
+    <line
+      x1="22"
+      y1="159"
+      x2="418"
+      y2="159"
+      stroke="#30363d"
+    />
+
+    <circle
+      cx="28"
+      cy="179"
+      r="5"
+      fill="#3178c6"
+    />
+
+    
+    <text
+      x="40"
+      y="183"
+      font-size="12"
+      fill="#94a3b8"
+      font-weight="400"
+      text-anchor="start"
+    >TypeScript</text>
+  
+
+    
+    <g transform="translate(260, 171)">
+      <path
+        d="M8 1 L10 6 L15 6 L11 9.5
+           L12.5 15 L8 12 L3.5 15
+           L5 9.5 L1 6 L6 6 Z"
+        fill="none"
+        stroke="#94a3b8"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      />
+    </g>
+  
+
+    
+    <text
+      x="282"
+      y="183"
+      font-size="12"
+      fill="#94a3b8"
+      font-weight="400"
+      text-anchor="start"
+    >0</text>
+  
+
+    
+    <g
+      transform="translate(350, 171)"
+      fill="none"
+      stroke="#94a3b8"
+      stroke-width="1.3"
+    >
+      <circle cx="3" cy="3" r="2"/>
+      <circle cx="13" cy="3" r="2"/>
+      <circle cx="8" cy="14" r="2"/>
+      <path d="M3 5 V7 Q3 9 8 9"/>
+      <path d="M13 5 V7 Q13 9 8 9"/>
+      <path d="M8 9 V12"/>
+    </g>
+  
+
+    
+    <text
+      x="372"
+      y="183"
+      font-size="12"
+      fill="#94a3b8"
+      font-weight="400"
+      text-anchor="start"
+    >0</text>
+  
+
+    
+    <text
+      x="22"
+      y="200"
+      font-size="10"
+      fill="#94a3b8"
+      font-weight="400"
+      text-anchor="start"
+    >Updated: 2023-08-05</text>
+  
+
+  </g>
+</svg>
