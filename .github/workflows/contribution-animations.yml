@@ -1,0 +1,67 @@
+
+name: Generate Contribution Animations
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/contribution-animations.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-animations
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate GitHub Contribution Assets
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+      # Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Generate contribution snake
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#2563eb&color_dots=#ebedf0,#dbeafe,#93c5fd,#3b82f6,#1d4ed8
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#60a5fa&color_dots=#161b22,#172554,#1e40af,#3b82f6,#93c5fd
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Generate 3D contribution calendar
+      - name: Generate 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      # Prepare generated assets
+      - name: Prepare generated assets
+        run: |
+          mkdir -p dist/profile-3d-contrib
+          cp profile-3d-contrib/*.svg dist/profile-3d-contrib/
+
+      # Publish assets to output branch
+      - name: Publish contribution assets
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: output
+          publish_dir: ./dist
+          commit_message: "chore: update contribution animations"
