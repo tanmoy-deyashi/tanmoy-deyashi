@@ -29,9 +29,13 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      # Checkout repository
+      # Checkout the latest master branch
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+          persist-credentials: false
 
       # Generate contribution snake
       - name: Generate contribution snake
