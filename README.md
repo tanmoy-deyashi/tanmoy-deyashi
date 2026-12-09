@@ -327,13 +327,63 @@ const developer = {
 
 ---
 
-<!-- ================================================== -->
 
+<!-- ================================================== -->
 <!--                  FEATURED PROJECTS                 -->
-
 <!-- ================================================== -->
 
-<!-- Phase 6: Featured projects will be added here -->
+## 🚀 Featured Projects
+
+<p align="center">
+  Exploring modern software engineering through practical projects,
+  backend systems, browser technologies, infrastructure and automation.
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanmoy12deyashi/browser-api-playground">
+    <img width="48%" alt="Browser API Playground" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/browser-api-playground.svg" />
+  </a>
+  <a href="https://github.com/tanmoy12deyashi/my-learning-ecommerce-api">
+    <img width="48%" alt="E-Commerce API" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/my-learning-ecommerce-api.svg" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanmoy12deyashi/NGINX-plus-demo-angular">
+    <img width="48%" alt="NGINX Angular Demo" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/nginx-plus-demo-angular.svg" />
+  </a>
+  <a href="https://github.com/tanmoy12deyashi/room-khata-backend">
+    <img width="48%" alt="Room Khata Backend" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/room-khata-backend.svg" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanmoy12deyashi/dateTimeFormat">
+    <img width="48%" alt="Date Time Format" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/datetimeformat.svg" />
+  </a>
+  <a href="https://github.com/tanmoy12deyashi/tanmoy12deyashi">
+    <img width="48%" alt="Developer Profile" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/projects/tanmoy12deyashi.svg" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanmoy12deyashi?tab=repositories">
+    <img
+      alt="Explore All Repositories"
+      src="https://img.shields.io/badge/Explore%20All%20Repositories-2563EB?style=for-the-badge&logo=github&logoColor=white"
+    />
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    ⚡ Project cards are automatically generated using Node.js,
+    GitHub REST API and GitHub Actions.
+  </sub>
+</p>
+
+---
+
 
 <!-- ================================================== -->
 
