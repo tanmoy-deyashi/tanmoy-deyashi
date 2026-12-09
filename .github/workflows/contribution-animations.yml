@@ -1,25 +1,49 @@
 
 name: Generate Contribution Animations
 
+# ==================================================
+# WORKFLOW TRIGGERS
+# ==================================================
+
 on:
+  # Automatically regenerate assets every day at 5:30 AM IST.
   schedule:
     - cron: "0 0 * * *"
 
+  # Allow manual execution from the GitHub Actions dashboard.
   workflow_dispatch:
 
+  # Regenerate assets when relevant source files are updated.
   push:
     branches:
       - master
     paths:
       - ".github/workflows/contribution-animations.yml"
       - "scripts/generate-analytics.mjs"
+      - "scripts/generate-projects.mjs"
+      - "config/featured-projects.json"
 
+# ==================================================
+# WORKFLOW PERMISSIONS
+# ==================================================
+
+# Required to publish generated assets to the output branch.
 permissions:
   contents: write
 
+# ==================================================
+# CONCURRENCY CONTROL
+# ==================================================
+
+# Prevent multiple workflow executions from publishing
+# generated assets simultaneously.
 concurrency:
   group: contribution-animations
   cancel-in-progress: false
+
+# ==================================================
+# WORKFLOW JOBS
+# ==================================================
 
 jobs:
   generate:
@@ -31,7 +55,7 @@ jobs:
 
     steps:
       # ============================================
-      # SETUP NODE.JS
+      # 01. SETUP NODE.JS
       # ============================================
 
       - name: Setup Node.js
@@ -40,10 +64,13 @@ jobs:
           node-version: "24"
 
       # ============================================
-      # DOWNLOAD ANALYTICS SCRIPT
+      # 02. DOWNLOAD REQUIRED SOURCE FILES
       # ============================================
 
-      - name: Download analytics generator
+      # Use the GitHub Contents API instead of actions/checkout
+      # to avoid repository hash algorithm compatibility issues.
+
+      - name: Download generators and configuration
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,26 +78,51 @@ jobs:
         run: |
           set -euo pipefail
 
-          mkdir -p scripts
+          mkdir -p scripts config
 
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --retry 3 \
-            --max-time 60 \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github.raw+json" \
-            "https://api.github.com/repos/${REPOSITORY}/contents/scripts/generate-analytics.mjs?ref=master" \
-            -o scripts/generate-analytics.mjs
+          # Download a source file from the master branch.
+          download_file() {
+            local FILE_PATH="$1"
 
-          test -s scripts/generate-analytics.mjs
+            echo "Downloading: $FILE_PATH"
 
+            curl \
+              --fail \
+              --silent \
+              --show-error \
+              --retry 3 \
+              --max-time 60 \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github.raw+json" \
+              "https://api.github.com/repos/${REPOSITORY}/contents/${FILE_PATH}?ref=master" \
+              -o "$FILE_PATH"
+
+            # Ensure the downloaded file exists and is not empty.
+            test -s "$FILE_PATH"
+
+            echo "Downloaded: $FILE_PATH"
+          }
+
+          download_file scripts/generate-analytics.mjs
+          download_file scripts/generate-projects.mjs
+          download_file config/featured-projects.json
+
+          # Validate JavaScript syntax before execution.
           node --check scripts/generate-analytics.mjs
+          node --check scripts/generate-projects.mjs
+
+          # Validate featured projects JSON configuration.
+          python3 -m json.tool \
+            config/featured-projects.json > /dev/null
+
+          echo "All source files downloaded and validated."
 
       # ============================================
-      # GENERATE GITHUB ANALYTICS
+      # 03. GENERATE GITHUB ANALYTICS
       # ============================================
+
+      # Generate self-hosted GitHub statistics, language
+      # distribution and contribution activity graph.
 
       - name: Generate GitHub analytics
         env:
@@ -79,8 +131,24 @@ jobs:
         run: node scripts/generate-analytics.mjs
 
       # ============================================
-      # GENERATE CONTRIBUTION SNAKE
+      # 04. GENERATE FEATURED PROJECT CARDS
       # ============================================
+
+      # Retrieve live repository metadata and generate
+      # SVG cards for all enabled featured projects.
+
+      - name: Generate featured project cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-projects.mjs
+
+      # ============================================
+      # 05. GENERATE CONTRIBUTION SNAKE
+      # ============================================
+
+      # Generate light and dark contribution snake animations
+      # using the Professional Navy color palette.
 
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
@@ -93,8 +161,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # ============================================
-      # GENERATE 3D CONTRIBUTION CALENDAR
+      # 06. GENERATE 3D CONTRIBUTION CALENDAR
       # ============================================
+
+      # Generate multiple 3D contribution calendar styles.
 
       - name: Generate 3D contribution calendar
         uses: yoshi389111/github-profile-3d-contrib@0.7.1
@@ -103,8 +173,11 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
 
       # ============================================
-      # PREPARE GENERATED ASSETS
+      # 07. PREPARE GENERATED ASSETS
       # ============================================
+
+      # Consolidate all generated assets into the dist
+      # directory before validation and publishing.
 
       - name: Prepare generated assets
         shell: bash
@@ -116,49 +189,127 @@ jobs:
           cp profile-3d-contrib/*.svg \
             dist/profile-3d-contrib/
 
+          # Disable Jekyll processing if assets are served
+          # through GitHub Pages in the future.
           touch dist/.nojekyll
 
+          echo "Generated assets prepared successfully."
+
       # ============================================
-      # VALIDATE GENERATED ASSETS
+      # 08. VALIDATE GENERATED ASSETS
       # ============================================
+
+      # Verify that all required assets exist, are not empty,
+      # and contain valid SVG XML documents.
+      #
+      # Publishing is prevented if any validation fails,
+      # preserving the last successfully generated assets.
 
       - name: Verify generated assets
         shell: bash
         run: |
           set -euo pipefail
 
-          test -s dist/github-snake.svg
-
-          test -s dist/github-snake-dark.svg
-
-          test -s dist/profile-3d-contrib/profile-night-view.svg
-
-          test -s dist/analytics/github-stats.svg
-
-          test -s dist/analytics/top-languages.svg
-
-          test -s dist/analytics/activity-graph.svg
-
           python3 - <<'PY'
+          import json
           from pathlib import Path
           import xml.etree.ElementTree as ET
 
-          for file in Path("dist").rglob("*.svg"):
+          dist = Path("dist")
+
+          # Required analytics and contribution assets.
+          required_assets = [
+              "github-snake.svg",
+              "github-snake-dark.svg",
+              "profile-3d-contrib/profile-night-view.svg",
+              "analytics/github-stats.svg",
+              "analytics/top-languages.svg",
+              "analytics/activity-graph.svg",
+          ]
+
+          # Load featured projects configuration.
+          config = json.loads(
+              Path("config/featured-projects.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          # Dynamically include all enabled project cards.
+          for project in config["projects"]:
+              if project.get("enabled") is not True:
+                  continue
+
+              filename = project["repository"].lower() + ".svg"
+
+              required_assets.append(
+                  f"projects/{filename}"
+              )
+
+          # Verify required assets exist and are not empty.
+          print("Checking required assets...")
+
+          for asset in required_assets:
+              file = dist / asset
+
+              if not file.is_file():
+                  raise FileNotFoundError(
+                      f"Missing required asset: {file}"
+                  )
+
+              if file.stat().st_size == 0:
+                  raise ValueError(
+                      f"Empty asset: {file}"
+                  )
+
+              print(f"Verified: {file}")
+
+          # Recursively validate every generated SVG document.
+          print("\nValidating SVG structure...")
+
+          svg_files = sorted(dist.rglob("*.svg"))
+
+          for file in svg_files:
               root = ET.parse(file).getroot()
 
               if root.tag != "{http://www.w3.org/2000/svg}svg":
-                  raise ValueError(f"Invalid SVG: {file}")
+                  raise ValueError(
+                      f"Invalid SVG document: {file}"
+                  )
 
               print(f"Validated: {file}")
+
+          # Display validation summary.
+          print(
+              f"\nSuccessfully verified "
+              f"{len(required_assets)} required assets."
+          )
+
+          print(
+              f"Successfully validated "
+              f"{len(svg_files)} SVG documents."
+          )
           PY
 
           echo "All SVG assets verified successfully."
 
+          # Display generated files and their sizes.
           ls -lhR dist/
 
       # ============================================
-      # SHA-1 / SHA-256 COMPATIBLE PUBLISHING
+      # 09. PUBLISH GENERATED ASSETS
       # ============================================
+
+      # Publish all generated assets to the output branch.
+      #
+      # Detect the remote repository's Git object format
+      # and initialize a compatible temporary repository.
+      #
+      # Supported object formats:
+      #   SHA-1   : 40-character object hashes
+      #   SHA-256 : 64-character object hashes
+      #
+      # Use force-with-lease to prevent overwriting unexpected
+      # concurrent changes to the output branch.
 
       - name: Publish contribution assets
         shell: bash
@@ -168,17 +319,23 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Construct the remote repository URL.
           REMOTE_URL="https://github.com/${REPOSITORY}.git"
 
+          # Prepare the Git authentication header.
           AUTH_HEADER=$(printf 'x-access-token:%s' \
             "$GITHUB_TOKEN" | base64 -w0)
 
+          # Prevent the encoded credentials from appearing in logs.
           echo "::add-mask::$AUTH_HEADER"
 
+          # Execute authenticated Git commands without
+          # storing credentials in the remote repository URL.
           git_auth() {
             git -c "http.extraHeader=AUTHORIZATION: basic $AUTH_HEADER" "$@"
           }
 
+          # Retrieve the current master and output references.
           echo "Detecting remote repository object format..."
 
           REMOTE_REFS=$(git_auth ls-remote "$REMOTE_URL" \
@@ -187,6 +344,7 @@ jobs:
           REMOTE_HASH=$(printf '%s\n' "$REMOTE_REFS" | \
             awk '$2 == "refs/heads/master" {print $1}')
 
+          # Determine the remote repository's object format.
           case "${#REMOTE_HASH}" in
             40)
               OBJECT_FORMAT="sha1"
@@ -202,33 +360,42 @@ jobs:
 
           echo "Detected object format: $OBJECT_FORMAT"
 
+          # Create an isolated temporary publishing directory.
           PUBLISH_DIR=$(mktemp -d)
 
+          # Automatically remove temporary files on exit.
           trap 'rm -rf "$PUBLISH_DIR"' EXIT
 
+          # Initialize a compatible Git repository.
           git init \
             --object-format="$OBJECT_FORMAT" \
             --initial-branch=output \
             "$PUBLISH_DIR"
 
+          # Copy all validated assets into the publishing directory.
           cp -a dist/. "$PUBLISH_DIR/"
 
           cd "$PUBLISH_DIR"
 
+          # Configure the GitHub Actions bot identity.
           git config user.name "github-actions[bot]"
 
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Configure the remote repository.
           git remote add origin "$REMOTE_URL"
 
+          # Stage and commit the generated assets.
           git add --all
 
           git commit -m "chore: update GitHub profile assets"
 
+          # Retrieve the previously observed output branch hash.
           OUTPUT_HASH=$(printf '%s\n' "$REMOTE_REFS" | \
             awk '$2 == "refs/heads/output" {print $1}')
 
+          # Publish the generated snapshot safely.
           git_auth push \
             --force-with-lease="refs/heads/output:$OUTPUT_HASH" \
             origin HEAD:refs/heads/output
