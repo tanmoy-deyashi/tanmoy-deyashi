@@ -284,7 +284,25 @@ const developer = {
 
 <!-- ================================================== -->
 
-<!-- Phase 5: Contribution animations will be added here -->
+## 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/github-snake.svg" />
+    <img width="100%" alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/github-snake.svg" />
+  </picture>
+</p>
+
+---
+
+## 🏙️ 3D Contribution Calendar
+
+<p align="center">
+  <img width="100%" alt="3D GitHub Contribution Calendar" src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/profile-3d-contrib/profile-night-view.svg" />
+</p>
+
+---
 
 <!-- ================================================== -->
 
