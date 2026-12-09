@@ -248,32 +248,55 @@ const developer = {
 
 ---
 
+
 <!-- ================================================== -->
-
 <!--                  GITHUB STATISTICS                 -->
-
 <!-- ================================================== -->
 
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img alt="GitHub Statistics" src="https://github-readme-stats.vercel.app/api?username=tanmoy12deyashi&show_icons=true&include_all_commits=true&rank_icon=github&title_color=60a5fa&text_color=c9d1d9&icon_color=60a5fa&bg_color=0d1117&border_color=30363d" />
+  <img
+    width="520"
+    alt="GitHub Statistics"
+    src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/analytics/github-stats.svg"
+  />
 </p>
 
+### 💻 Most Used Languages
+
 <p align="center">
-  <img alt="Most Used Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=tanmoy12deyashi&layout=compact&langs_count=10&title_color=60a5fa&text_color=c9d1d9&bg_color=0d1117&border_color=30363d" />
+  <img
+    width="520"
+    alt="Most Used Languages"
+    src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/analytics/top-languages.svg"
+  />
 </p>
 
 ### 🔥 Contribution Streak
 
 <p align="center">
-  <img alt="GitHub Contribution Streak" src="https://streak-stats.demolab.com?user=tanmoy12deyashi&background=0d1117&border=30363d&ring=60a5fa&fire=60a5fa&currStreakLabel=60a5fa&sideLabels=c9d1d9&dates=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9" />
+  <img
+    alt="GitHub Contribution Streak"
+    src="https://streak-stats.demolab.com?user=tanmoy12deyashi&background=0d1117&border=30363d&ring=60a5fa&fire=60a5fa&currStreakLabel=60a5fa&sideLabels=c9d1d9&dates=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9"
+  />
 </p>
 
 ### 📈 Contribution Activity Graph
 
 <p align="center">
-  <img width="100%" alt="GitHub Contribution Activity" src="https://github-readme-activity-graph.vercel.app/graph?username=tanmoy12deyashi&bg_color=0d1117&color=c9d1d9&line=60a5fa&point=60a5fa&area=true&area_color=60a5fa&hide_border=false&border_color=30363d&custom_title=Contribution%20Activity" />
+  <img
+    width="100%"
+    alt="GitHub Contribution Activity"
+    src="https://raw.githubusercontent.com/tanmoy12deyashi/tanmoy12deyashi/output/analytics/activity-graph.svg"
+  />
+</p>
+
+<p align="center">
+  <sub>
+    Analytics generated automatically using GitHub Actions,
+    Node.js and the GitHub API.
+  </sub>
 </p>
 
 ---
