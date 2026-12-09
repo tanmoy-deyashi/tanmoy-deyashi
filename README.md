@@ -1,16 +1,32 @@
-## Hi there 👋
 
-<!--
-**tanmoy12deyashi/tanmoy12deyashi** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# Hi there, I'm Tanmoy Deyashi 👋
 
-Here are some ideas to get you started:
+## Full Stack Software Developer
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I am passionate about building scalable, secure,
+and maintainable software applications.
+
+### About Me
+
+- 💻 Full Stack Development
+- 🚀 Frontend and Backend Engineering
+- ⚙️ DevOps and Cloud Infrastructure
+- 🏗️ System Design and Architecture
+- 🤖 Artificial Intelligence and Automation
+- 📚 Continuous Learning
+
+### Currently Exploring
+
+- Distributed Systems
+- Modern Browser APIs
+- Progressive Web Applications
+- Local AI Models
+- Software Architecture
+
+---
+
+### My Philosophy
+
+> Code. Build. Optimize. Repeat.
+
+Thanks for visiting my GitHub profile!
